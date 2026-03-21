@@ -32,6 +32,7 @@ class FastButtonsBots;
 namespace Data {
 class Session;
 class Changes;
+class Bookmarks;
 class GiftAuctions;
 class RecentPeers;
 class RecentSharedMediaGifts;
@@ -136,6 +137,9 @@ public:
 
 	[[nodiscard]] Data::Changes &changes() const {
 		return *_changes;
+	}
+	[[nodiscard]] Data::Bookmarks &bookmarks() const {
+		return *_bookmarks;
 	}
 	[[nodiscard]] Data::RecentPeers &recentPeers() const {
 		return *_recentPeers;
@@ -305,6 +309,7 @@ private:
 	const std::unique_ptr<Stickers::GiftBoxPack> _giftBoxStickersPacks;
 	const std::unique_ptr<SendAsPeers> _sendAsPeers;
 	const std::unique_ptr<InlineBots::AttachWebView> _attachWebView;
+	const std::unique_ptr<Data::Bookmarks> _bookmarks;
 	const std::unique_ptr<Data::RecentPeers> _recentPeers;
 	const std::unique_ptr<Data::RecentSharedMediaGifts> _recentSharedGifts;
 	const std::unique_ptr<Data::GiftAuctions> _giftAuctions;

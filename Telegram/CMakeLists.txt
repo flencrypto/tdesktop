@@ -552,6 +552,8 @@ PRIVATE
     data/business/data_business_info.h
     data/business/data_shortcut_messages.cpp
     data/business/data_shortcut_messages.h
+    data/components/bookmarks.cpp
+    data/components/bookmarks.h
     data/components/credits.cpp
     data/components/credits.h
     data/components/factchecks.cpp

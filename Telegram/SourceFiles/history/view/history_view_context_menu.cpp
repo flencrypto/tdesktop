@@ -58,6 +58,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "boxes/sticker_set_box.h"
 #include "boxes/stickers_box.h"
 #include "boxes/translate_box.h"
+#include "data/components/bookmarks.h"
 #include "data/components/factchecks.h"
 #include "data/data_photo.h"
 #include "data/data_photo_media.h"
@@ -1026,6 +1027,29 @@ void AddSelectionAction(
 	}
 }
 
+void AddBookmarkAction(
+		not_null<Ui::PopupMenu*> menu,
+		const ContextMenuRequest &request,
+		not_null<ListWidget*> list) {
+	const auto item = request.item;
+	if (!item
+		|| item->isService()
+		|| item->isLocal()
+		|| !item->isRegular()
+		|| !request.selectedItems.empty()) {
+		return;
+	}
+	const auto itemId = item->fullId();
+	const auto session = &item->history()->session();
+	const auto isBookmarked = session->bookmarks().has(itemId);
+	menu->addAction(
+		isBookmarked
+			? tr::lng_context_remove_bookmark_msg(tr::now)
+			: tr::lng_context_bookmark_msg(tr::now),
+		[=] { session->bookmarks().toggle(itemId); },
+		isBookmarked ? &st::menuIconUnfave : &st::menuIconFave);
+}
+
 void AddTopMessageActions(
 		not_null<Ui::PopupMenu*> menu,
 		const ContextMenuRequest &request,
@@ -1043,6 +1067,7 @@ void AddMessageActions(
 		not_null<ListWidget*> list) {
 	AddPostLinkAction(menu, request);
 	AddForwardAction(menu, request, list);
+	AddBookmarkAction(menu, request, list);
 	AddSendNowAction(menu, request, list);
 	AddDeleteAction(menu, request, list);
 	AddDownloadFilesAction(menu, request, list);
